@@ -36,7 +36,7 @@
 
 ### Bug fixes
 
-- OpenAPI Swagger docs generation in certain scenarios [#44](https://github.com/NRWLDev/fastapi-problem/issues/44)  [[18a18cf](https://github.com/NRWLDev/fastapi-problem/commit/18a18cfe54cef1b87abab3a4474f0906d49cda6a)]
+- OpenAPI Swagger docs generation in certain scenarios [#44](https://github.com/NRWLDev/fastapi-problem/issues/44) [[18a18cf](https://github.com/NRWLDev/fastapi-problem/commit/18a18cfe54cef1b87abab3a4474f0906d49cda6a)]
 
 ## v0.11.4 - 2025-05-05
 
@@ -62,8 +62,8 @@
 
 ### Features and Improvements
 
-- Add generate_swagger_response method to ExceptionHandler to support generating responses with documentation_uris. [#38](https://github.com/NRWLDev/fastapi-problem/issues/38)  [[8bba952](https://github.com/NRWLDev/fastapi-problem/commit/8bba9521ba3c6adb652212b468a3c9ff59f5e2e1)]
-- Add support for generating response examples for multiple exceptions under the same status code in swagger docs. [#37](https://github.com/NRWLDev/fastapi-problem/issues/37)  [[863178e](https://github.com/NRWLDev/fastapi-problem/commit/863178ea7efb8af77dad850ab685a18a83d14b03)]
+- Add generate_swagger_response method to ExceptionHandler to support generating responses with documentation_uris. [#38](https://github.com/NRWLDev/fastapi-problem/issues/38) [[8bba952](https://github.com/NRWLDev/fastapi-problem/commit/8bba9521ba3c6adb652212b468a3c9ff59f5e2e1)]
+- Add support for generating response examples for multiple exceptions under the same status code in swagger docs. [#37](https://github.com/NRWLDev/fastapi-problem/issues/37) [[863178e](https://github.com/NRWLDev/fastapi-problem/commit/863178ea7efb8af77dad850ab685a18a83d14b03)]
 
 ## v0.11.0 - 2025-04-26
 
@@ -87,20 +87,20 @@
 
 ### Bug fixes
 
-- Update content type to correctly match rfc9457 spec in swagger docs [#31](https://github.com/NRWLDev/fastapi-problem/issues/31)  [[97d9472](https://github.com/NRWLDev/fastapi-problem/commit/97d94726f3ac567c4b50f84e7943323911a1d694)]
+- Update content type to correctly match rfc9457 spec in swagger docs [#31](https://github.com/NRWLDev/fastapi-problem/issues/31) [[97d9472](https://github.com/NRWLDev/fastapi-problem/commit/97d94726f3ac567c4b50f84e7943323911a1d694)]
 
 ## v0.10.7 - 2025-03-28
 
 ### Bug fixes
 
-- Prevent request validation errors from appearing as a duplicate of internal validation errors in swagger docs. [#33](https://github.com/NRWLDev/fastapi-problem/issues/33)  [[9082dbe](https://github.com/NRWLDev/fastapi-problem/commit/9082dbefbec6777be62ef2e87b8ca442e5a67a42)]
+- Prevent request validation errors from appearing as a duplicate of internal validation errors in swagger docs. [#33](https://github.com/NRWLDev/fastapi-problem/issues/33) [[9082dbe](https://github.com/NRWLDev/fastapi-problem/commit/9082dbefbec6777be62ef2e87b8ca442e5a67a42)]
 
 ## v0.10.6 - 2025-02-17
 
 ### Features and Improvements
 
-- Add support for generating specific error responses for swagger. [#31](https://github.com/NRWLDev/fastapi-problem/issues/31)  [[c2f9c62](https://github.com/NRWLDev/fastapi-problem/commit/c2f9c62b1fb25eb64e4c3ee22491530295f94df1)]
-- Add support for generating specific error responses for swagger. [#31](https://github.com/NRWLDev/fastapi-problem/issues/31)  [[bed7f10](https://github.com/NRWLDev/fastapi-problem/commit/bed7f100f0c1a8afab8220665e1dcb2e9b80866f)]
+- Add support for generating specific error responses for swagger. [#31](https://github.com/NRWLDev/fastapi-problem/issues/31) [[c2f9c62](https://github.com/NRWLDev/fastapi-problem/commit/c2f9c62b1fb25eb64e4c3ee22491530295f94df1)]
+- Add support for generating specific error responses for swagger. [#31](https://github.com/NRWLDev/fastapi-problem/issues/31) [[bed7f10](https://github.com/NRWLDev/fastapi-problem/commit/bed7f100f0c1a8afab8220665e1dcb2e9b80866f)]
 
 ## v0.10.5 - 2025-02-07
 
@@ -124,7 +124,7 @@
 
 ### Features and Improvements
 
-- Replace default 422 response in swagger with an accurate Problem component. [#28](https://github.com/NRWLDev/fastapi-problem/issues/28)  [[e92514f](https://github.com/NRWLDev/fastapi-problem/commit/e92514f8b253db4b2df3a2d21135c7a75d33155c)]
+- Replace default 422 response in swagger with an accurate Problem component. [#28](https://github.com/NRWLDev/fastapi-problem/issues/28) [[e92514f](https://github.com/NRWLDev/fastapi-problem/commit/e92514f8b253db4b2df3a2d21135c7a75d33155c)]
 
 ## v0.10.1 - 2024-11-14
 
@@ -148,7 +148,7 @@
 
 ### Bug fixes
 
-- Update starlette-problem pin to include deprecation for strip_debug fields. [#26](https://github.com/NRWLDev/fastapi-problem/issues/26)  [[e1c5ae1](https://github.com/NRWLDev/fastapi-problem/commit/e1c5ae1aeeb284246f6cced9610460feaa870be5)]
+- Update starlette-problem pin to include deprecation for strip_debug fields. [#26](https://github.com/NRWLDev/fastapi-problem/issues/26) [[e1c5ae1](https://github.com/NRWLDev/fastapi-problem/commit/e1c5ae1aeeb284246f6cced9610460feaa870be5)]
 
 ## v0.9.4 - 2024-09-09
 
@@ -224,7 +224,7 @@
 
 ### Bug fixes
 
-- Add deprecation warnings to deprecated modules. [#15](https://github.com/NRWLDev/fastapi-problem/issues/15) [#15](https://github.com/NRWLDev/fastapi-problem/issues/15)  [[a23747f](https://github.com/NRWLDev/fastapi-problem/commit/a23747f82fcdbcbf35a12effc977651c0c2be936)]
+- Add deprecation warnings to deprecated modules. [#15](https://github.com/NRWLDev/fastapi-problem/issues/15) [#15](https://github.com/NRWLDev/fastapi-problem/issues/15) [[a23747f](https://github.com/NRWLDev/fastapi-problem/commit/a23747f82fcdbcbf35a12effc977651c0c2be936)]
 
 ## v0.7.16 - 2024-05-23
 
@@ -266,13 +266,13 @@
 
 ### Bug fixes
 
-- Subclass rfc9457 Problems with HTTPException to support sentry_sdk starlette integrations. [#11](https://github.com/NRWLDev/fastapi-problem/issues/11)  [[8b43192](https://github.com/NRWLDev/fastapi-problem/commit/8b43192b8336b9d94164f0d1cfad9d396a6af08c)]
+- Subclass rfc9457 Problems with HTTPException to support sentry_sdk starlette integrations. [#11](https://github.com/NRWLDev/fastapi-problem/issues/11) [[8b43192](https://github.com/NRWLDev/fastapi-problem/commit/8b43192b8336b9d94164f0d1cfad9d396a6af08c)]
 
 ## v0.7.8 - 2024-05-17
 
 ### Bug fixes
 
-- Add in py.typed file so mypy/pyright acknowledge type hints. [#12](https://github.com/NRWLDev/fastapi-problem/issues/12)  [[010f6da](https://github.com/NRWLDev/fastapi-problem/commit/010f6da1b718d9397187fd8a71a225f8f155ad72)]
+- Add in py.typed file so mypy/pyright acknowledge type hints. [#12](https://github.com/NRWLDev/fastapi-problem/issues/12) [[010f6da](https://github.com/NRWLDev/fastapi-problem/commit/010f6da1b718d9397187fd8a71a225f8f155ad72)]
 
 ## v0.7.7 - 2024-05-16
 
@@ -289,13 +289,13 @@
 
 ## v0.7.5 - 2024-05-13
 
-### Bug
+### Bug fixes
 
 - Fix issue where custom handlers were ignored. [[34898e7](https://github.com/NRWLDev/fastapi-problem/commit/34898e79f436847145428114bd0ca7aebde83bab)]
 
 ## v0.7.4 - 2024-05-13
 
-### Bug
+### Bug fixes
 
 - Fix typo in HttpException init. [[1c7fcf9](https://github.com/NRWLDev/fastapi-problem/commit/1c7fcf970cce7e208e0f74102e88a1574d2db2ad)]
 
@@ -309,9 +309,9 @@
 
 ### Features and Improvements
 
-- Add support for pre/post hooks. [#1](https://github.com/NRWLDev/fastapi-problem/issues/1) [#1](https://github.com/NRWLDev/fastapi-problem/issues/1)  [[a02b7cf](https://github.com/NRWLDev/fastapi-problem/commit/a02b7cf70b77feb7d300a979d27fcb9a6a0288d8)]
-- Support custom exception handler functions [#2](https://github.com/NRWLDev/fastapi-problem/issues/2)  [[95e56d1](https://github.com/NRWLDev/fastapi-problem/commit/95e56d1ca78bf11aa95c29970ba155e8e418be18)]
-- Implement base error class Problem [#3](https://github.com/NRWLDev/fastapi-problem/issues/3)  [[e35bfcf](https://github.com/NRWLDev/fastapi-problem/commit/e35bfcffccdf9b9564b4ec3dad6059c01e5680e5)]
+- Add support for pre/post hooks. [#1](https://github.com/NRWLDev/fastapi-problem/issues/1) [#1](https://github.com/NRWLDev/fastapi-problem/issues/1) [[a02b7cf](https://github.com/NRWLDev/fastapi-problem/commit/a02b7cf70b77feb7d300a979d27fcb9a6a0288d8)]
+- Support custom exception handler functions [#2](https://github.com/NRWLDev/fastapi-problem/issues/2) [[95e56d1](https://github.com/NRWLDev/fastapi-problem/commit/95e56d1ca78bf11aa95c29970ba155e8e418be18)]
+- Implement base error class Problem [#3](https://github.com/NRWLDev/fastapi-problem/issues/3) [[e35bfcf](https://github.com/NRWLDev/fastapi-problem/commit/e35bfcffccdf9b9564b4ec3dad6059c01e5680e5)]
 
 ## v0.7.1 - 2024-05-01
 
@@ -329,7 +329,7 @@
 
 ### Features and Improvements
 
-- Support stripping debug by status code, rather than flag. [#1](https://github.com/NRWLDev/fastapi-problem/issues/1)  [[4d76e1e](https://github.com/NRWLDev/fastapi-problem/commit/4d76e1eb65efa004d62812e64d40fcc8a224405a)]
+- Support stripping debug by status code, rather than flag. [#1](https://github.com/NRWLDev/fastapi-problem/issues/1) [[4d76e1e](https://github.com/NRWLDev/fastapi-problem/commit/4d76e1eb65efa004d62812e64d40fcc8a224405a)]
 
 ## v0.6.9 - 2024-03-12
 
@@ -377,20 +377,20 @@
 
 ### Features and Improvements
 
-- Attach exception handlers to an active app, rather than providing to `__init__` [#23](https://github.com/NRWLDev/fastapi-problem/issues/23)  [[3d61d82](https://github.com/NRWLDev/fastapi-problem/commit/3d61d82be86e12ee477cb5737e8085ff8982167f)]
+- Attach exception handlers to an active app, rather than providing to `__init__` [#23](https://github.com/NRWLDev/fastapi-problem/issues/23) [[3d61d82](https://github.com/NRWLDev/fastapi-problem/commit/3d61d82be86e12ee477cb5737e8085ff8982167f)]
 
 ## v0.6.1 - 2024-02-29
 
 ### Bug fixes
 
-- Derive title/type from unexpected error status_codes. [#19](https://github.com/NRWLDev/fastapi-problem/issues/19)  [[a62d99a](https://github.com/NRWLDev/fastapi-problem/commit/a62d99a64b02d79a0e54ceaab7c3d7bc689b56e1)]
+- Derive title/type from unexpected error status_codes. [#19](https://github.com/NRWLDev/fastapi-problem/issues/19) [[a62d99a](https://github.com/NRWLDev/fastapi-problem/commit/a62d99a64b02d79a0e54ceaab7c3d7bc689b56e1)]
 
 ## vv0.6.0 - 2024-02-29
 
 ### Features and Improvements
 
-- Support RFC9457 response formats [#15](https://github.com/NRWLDev/fastapi-problem/issues/15)  [[3ec4c2f](https://github.com/NRWLDev/fastapi-problem/commit/3ec4c2fcac9668e0ba0312628c764cd7ee5034d0)]
-- **Breaking** Drop support for aiohttp, flask and pyramid. Refactor fastapi/starlette interface. [#16](https://github.com/NRWLDev/fastapi-problem/issues/16)  [[ec3f14f](https://github.com/NRWLDev/fastapi-problem/commit/ec3f14f1310389d7fb439fc6bda5192b634acced)]
+- Support RFC9457 response formats [#15](https://github.com/NRWLDev/fastapi-problem/issues/15) [[3ec4c2f](https://github.com/NRWLDev/fastapi-problem/commit/3ec4c2fcac9668e0ba0312628c764cd7ee5034d0)]
+- **Breaking** Drop support for aiohttp, flask and pyramid. Refactor fastapi/starlette interface. [#16](https://github.com/NRWLDev/fastapi-problem/issues/16) [[ec3f14f](https://github.com/NRWLDev/fastapi-problem/commit/ec3f14f1310389d7fb439fc6bda5192b634acced)]
 
 ## v0.0.1 - 2020-10-05
 
