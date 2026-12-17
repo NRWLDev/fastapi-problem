@@ -20,7 +20,7 @@ repos:
     rev: v0.17.7
     hooks:
       - id: ruff-format
-        args: [--preview, -s]
+        args: [-s]
       - id: ruff
         args: [--fix]
 
