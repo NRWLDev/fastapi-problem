@@ -165,7 +165,8 @@ def request_validation_handler_(
     )
 
 
-def new_exception_handler(  # noqa: PLR0913, PLR0917  # Public API: keyword-only parameters would be a breaking change.
+def new_exception_handler(  # noqa: PLR0913
+    *,
     logger: logging.Logger | None = None,
     cors: CorsConfiguration | None = None,
     unhandled_wrappers: dict[str, type[StatusProblem]] | None = None,
@@ -175,7 +176,6 @@ def new_exception_handler(  # noqa: PLR0913, PLR0917  # Public API: keyword-only
     documentation_uri_template: str = "",
     http_exception_handler: Handler = http_exception_handler_,
     request_validation_handler: Handler = request_validation_handler_,
-    *,
     strict_rfc9457: bool = False,
 ) -> ExceptionHandler:
     handlers = handlers or {}
