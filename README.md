@@ -29,6 +29,7 @@ from fastapi_problem.error import NotFoundProblem
 class UserNotFoundError(NotFoundProblem):
     title = "User not found."
 
+
 raise UserNotFoundError(detail="detail")
 ```
 
@@ -51,6 +52,7 @@ from fastapi_problem.handler import add_exception_handler, new_exception_handler
 app = fastapi.FastAPI()
 eh = new_exception_handler()
 add_exception_handler(app, eh)
+
 
 @app.get("/user")
 async def get_user():

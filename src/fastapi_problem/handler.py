@@ -165,7 +165,7 @@ def request_validation_handler_(
     )
 
 
-def new_exception_handler(  # noqa: PLR0913
+def new_exception_handler(  # noqa: PLR0913, PLR0917  # Public API: keyword-only parameters would be a breaking change.
     logger: logging.Logger | None = None,
     cors: CorsConfiguration | None = None,
     unhandled_wrappers: dict[str, type[StatusProblem]] | None = None,
