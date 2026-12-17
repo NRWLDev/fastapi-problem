@@ -129,6 +129,11 @@ allowed_branches = [
 filename = "pyproject.toml"
 pattern = 'version = "{version}"'
 
+[[tool.bumpversion.files]]
+filename = "uv.lock"
+pattern = '''name = "fastapi-problem"
+version = "{version}"'''
+
 [tool.git-cliff.bump]
 features_always_bump_minor = false
 breaking_always_bump_major = false
