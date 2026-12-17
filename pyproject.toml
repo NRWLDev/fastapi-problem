@@ -50,7 +50,7 @@ dev = [
 
     # style
     "ruff >= 0.14.10",
-    "pre-commit >= 3.7.1",
+    "prek >= 0.4.10",
     "ty >= 1.0.0",
 
     # release
