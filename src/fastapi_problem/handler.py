@@ -165,7 +165,7 @@ def request_validation_handler_(
     )
 
 
-def new_exception_handler(  # noqa: PLR0913  # Public API: optional configuration, all keyword-only.
+def new_exception_handler(  # noqa: PLR0913
     *,
     logger: logging.Logger | None = None,
     cors: CorsConfiguration | None = None,
