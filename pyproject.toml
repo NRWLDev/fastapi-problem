@@ -87,16 +87,14 @@ output-format = "concise"
 select = ["ALL"]
 ignore = [
     "CPY",
-    "ANN002",  # ParamSpec not available in 3.9
-    "ANN003",  # ParamSpec not available in 3.9
     "E501",    # Handled by ruff format
     "FIX",  # allow TODO
     "D",
 ]
 
 [tool.ruff.lint.per-file-ignores]
-"tasks.py" = ["ANN", "E501", "INP001", "S"]
-"tests/*" = ["ANN", "D", "S101", "S105", "S106", "SLF001"]
+"tasks.py" = ["ANN"]
+"tests/*" = ["ANN", "S101"]
 "examples/*" = ["ALL"]
 
 [tool.ruff.lint.isort]
