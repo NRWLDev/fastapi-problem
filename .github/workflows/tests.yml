@@ -17,14 +17,14 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v4
-    - name: Set up Python 3.9
-      uses: actions/setup-python@v5
+    - uses: actions/checkout@v7
+    - name: Set up Python 3.10
+      uses: actions/setup-python@v7
       with:
-        python-version: "3.9.x"
+        python-version: "3.10.x"
 
     - name: Install uv
-      uses: astral-sh/setup-uv@v2
+      uses: astral-sh/setup-uv@v10.4.2
 
     - name: Install dependencies
       run: uv sync --all-extras
@@ -34,14 +34,14 @@ jobs:
         uv run pytest --cov=src/fastapi_problem --cov-report=xml
 
     - name: Upload coverage to Codecov
-      uses: codecov/codecov-action@v1
+      uses: codecov/codecov-action@v7
       with:
         token: ${{ secrets.CODECOV_TOKEN }}
         slug: NRWLDev/fastapi-problem
-        file: ./coverage.xml
+        files: ./coverage.xml
         flags: unittests
         name: codecov-umbrella
-        yml: ./codecov.yml
+        codecov_yml_path: ./codecov.yml
         fail_ci_if_error: false
 
   # No legacy code currently
@@ -50,13 +50,13 @@ jobs:
   #   runs-on: ubuntu-latest
   #
   #   steps:
-  #   - uses: actions/checkout@v3
+  #   - uses: actions/checkout@v7
   #   - name: Set up Python 3.9
-  #     uses: actions/setup-python@v3
+  #     uses: actions/setup-python@v7
   #     with:
   #       python-version: "3.9.x"
   #   - name: Install uv
-  #     uses: astral-sh/setup-uv@v2
+  #     uses: astral-sh/setup-uv@v10.4.2
   #   - name: Install dependencies
   #     run: uv sync --all-extras
   #   - name: Generate coverage report
@@ -72,14 +72,14 @@ jobs:
         version: ["3.10.x", "3.11.x", "3.12.x", "3.13.x", "3.14.x"]
 
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - name: Set up Python ${{ matrix.version }}
-      uses: actions/setup-python@v5
+      uses: actions/setup-python@v7
       with:
         python-version: ${{ matrix.version }}
 
     - name: Install uv
-      uses: astral-sh/setup-uv@v2
+      uses: astral-sh/setup-uv@v10.4.2
 
     - name: Install dependencies
       run: uv sync --all-extras
