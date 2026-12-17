@@ -151,7 +151,7 @@ body = """
     {% for commit in commits %}
         - {% if commit.breaking %}**Breaking** {% endif %}\
         {{ commit.message | split(pat="\n") | first | upper_first | trim }}\
-        {%- if commit.links %} {% for link in commit.links %}[{{link.text}}]({{link.href}}) {% endfor -%}{% endif %} \
+        {%- if commit.links %}{% for link in commit.links %} [{{link.text}}]({{link.href}}){% endfor %}{% endif %} \
         [[{{ commit.id | truncate(length=7, end="") }}](https://github.com/NRWLDev/fastapi-problem/commit/{{ commit.id }})]\
     {% endfor %}
 {% endfor %}\n
@@ -165,10 +165,18 @@ link_parsers = [
 ]
 
 commit_preprocessors = [
-  # Remove issue numbers.
+  # Strip leading whitespace, which stops a commit parsing as conventional.
+  { pattern = '^\s+', replace = "" },
+  # Separate the subject from the body. Without a blank line git-cliff cannot parse the
+  # commit and silently drops it (wrapped subjects, bumpversion-slim release commits).
+  { pattern = '^([^\n]+)\n([^\n])', replace = "${1}\n\n${2}" },
+  # Remove pull request numbers, added by squash merges.
   { pattern = '\((\w+\s)?#([0-9]+)\)', replace = "" },
 ]
 commit_parsers = [
+    # Skip rules come first: the first matching parser wins.
+    { message = "^chore\\(release\\)", skip = true },
+    { message = "^chore\\(deps.*\\)", skip = true },
     { message = "^feat", group = "Features and Improvements" },
     { message = "^fix", group = "Bug fixes" },
     { message = "^doc", group = "Documentation" },
@@ -176,6 +184,5 @@ commit_parsers = [
     { message = "^style", group = "Styling" },
     { message = "^test", group = "Miscellaneous" },
     { message = "^chore|^ci", group = "Miscellaneous" },
-    { message = "^chore\\(deps.*\\)", skip = true },
 ]
 sort_commits = "newest"
