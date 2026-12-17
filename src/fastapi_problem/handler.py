@@ -245,7 +245,7 @@ def add_exception_handler(  # noqa: PLR0913
     app.add_exception_handler(RequestValidationError, eh)
 
     # Override default 422 with Problem schema
-    app.openapi = customise_openapi(  # ty: ignore[invalid-assignment]
+    app.openapi = customise_openapi(
         app.openapi,
         generic_defaults=generic_swagger_defaults,
         documentation_uri_template=eh.documentation_uri_template,

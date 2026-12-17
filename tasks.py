@@ -5,7 +5,7 @@ To view a list of available commands:
 $ invoke --list
 """
 
-import invoke  # type: ignore[unresolved-import]
+import invoke  # ty: ignore[import-not-found]
 
 
 @invoke.task

@@ -51,7 +51,7 @@ dev = [
     # style
     "ruff >= 0.14.10",
     "pre-commit >= 3.7.1",
-    "ty>=0.0.21",
+    "ty >= 1.0.0",
 
     # release
     "git-cliff>=2.12.0",
