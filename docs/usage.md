@@ -89,7 +89,6 @@ type inclusion/exclusion is `"type:my-exception-type"`.
 from fastapi_problem.handler import StripExtrasPostHook, add_exception_handler, new_exception_handler
 
 eh = new_exception_handler(
-    app,
     post_hooks=[
         StripExtrasPostHook(
             mandatory_fields=["type", "title", "status", "detail", "custom-extra"],
