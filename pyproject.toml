@@ -7,7 +7,7 @@ authors = [
 ]
 license = "Apache-2.0"
 readme = "README.md"
-requires-python = ">=3.10"
+requires-python = ">=3.11"
 keywords = ["exception", "handler", "webdev", "starlette"]
 classifiers = [
     "Development Status :: 4 - Beta",
@@ -20,7 +20,6 @@ classifiers = [
     "Framework :: FastAPI",
     "Programming Language :: Python",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
@@ -81,7 +80,7 @@ source = ["src/fastapi_problem"]
 
 [tool.ruff]
 line-length = 120
-target-version = "py38"
+target-version = "py311"
 output-format = "concise"
 
 [tool.ruff.lint]
