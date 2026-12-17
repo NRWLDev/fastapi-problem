@@ -14,6 +14,10 @@
 
 ## v0.12.1 - 2026-02-10
 
+### Features and Improvements
+
+- Support inclusion/exclusion by exception type in StripExtrasPostHook [#48](https://github.com/NRWLDev/fastapi-problem/issues/48) [[051d553](https://github.com/NRWLDev/fastapi-problem/commit/051d553ae6a0fce07735427a983e2e3deee78287)]
+
 ### Miscellaneous
 
 - Fix type hinting issues. [[9b4f8e6](https://github.com/NRWLDev/fastapi-problem/commit/9b4f8e61fdae8f3149e090b7d51532e7aac32327)]
