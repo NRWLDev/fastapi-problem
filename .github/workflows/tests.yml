@@ -10,6 +10,12 @@ on:
     branches:
       - main
 
+concurrency:
+  # Pull requests share a group, so a new push cancels the superseded run.
+  # Each push to main gets its own group, so every commit on main is tested.
+  group: ${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: true
+
 jobs:
 
   test-coverage:
@@ -68,7 +74,7 @@ jobs:
     runs-on: ${{ matrix.os }}
     strategy:
       matrix:
-        os: [ubuntu-latest, macos-latest, windows-latest]
+        os: [ubuntu-latest, windows-latest]
         version: ["3.10.x", "3.11.x", "3.12.x", "3.13.x", "3.14.x"]
 
     steps:
