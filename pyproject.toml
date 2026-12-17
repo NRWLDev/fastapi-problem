@@ -37,7 +37,7 @@ dependencies = [
 homepage="https://github.com/NRWLDev/fastapi-problem/"
 documentation="https://nrwldev.github.io/fastapi-problem/"
 
-[project.optional-dependencies]
+[dependency-groups]
 dev = [
     "fastapi",
 
