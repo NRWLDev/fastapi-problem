@@ -51,7 +51,7 @@ dev = [
     # style
     "ruff >= 0.14.10",
     "pre-commit >= 3.7.1",
-    "ty>=0.0.21",
+    "ty >= 1.0.0",
 
     # release
     "git-cliff>=2.12.0",
@@ -87,6 +87,7 @@ output-format = "concise"
 [tool.ruff.lint]
 select = ["ALL"]
 ignore = [
+    "CPY",
     "ANN002",  # ParamSpec not available in 3.9
     "ANN003",  # ParamSpec not available in 3.9
     "E501",    # Handled by ruff format

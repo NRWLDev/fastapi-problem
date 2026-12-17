@@ -41,9 +41,11 @@ for all unhandled exceptions.
 from fastapi_problem.error import StatusProblem
 from fastapi_problem.handler import add_exception_handler, new_exception_handler
 
+
 class NotFoundError(StatusProblem):
     status = 404
     message = "Endpoint not found."
+
 
 eh = new_exception_handler(
     unhandled_wrappers={

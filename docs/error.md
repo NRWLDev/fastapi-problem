@@ -48,6 +48,7 @@ from fastapi_problem.error import NotFoundProblem
 class UserNotFoundError(NotFoundProblem):
     title = "User not found."
 
+
 raise UserNotFoundError(detail="detail")
 ```
 
@@ -66,6 +67,7 @@ Whereas a defined `type_` will be used in the output.
 class UserNotFoundError(NotFoundProblem):
     title = "User not found."
     type_ = "cant-find-user"
+
 
 raise UserNotFoundError(detail="detail")
 ```
