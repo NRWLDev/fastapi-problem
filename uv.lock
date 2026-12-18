@@ -197,8 +197,8 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "rfc9457", specifier = ">=0.4.0" },
-    { name = "starlette-problem", specifier = ">=0.13.3" },
+    { name = "rfc9457", specifier = ">=0.5.0" },
+    { name = "starlette-problem", specifier = ">=0.14.0" },
 ]
 
 [package.metadata.requires-dev]
@@ -656,14 +656,14 @@ wheels = [
 
 [[package]]
 name = "rfc9457"
-version = "0.4.0"
+version = "0.5.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "multidict" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/16/e9/506dfa70ebe57312cc507f9262ad2066ef1c197fe322c7b9652137bed55e/rfc9457-0.4.0.tar.gz", hash = "sha256:68bdaa494f52210a939f1ada72d0c3dea87434e7ba4eeea854ab759d7da7466e", size = 69945, upload-time = "2026-01-07T17:04:00.598Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/88/62/ad9c0f7bf18f07261579ce78cfbee5c69465ff148d7e7e835fbb4a7d4cd4/rfc9457-0.5.0.tar.gz", hash = "sha256:392fe692b2240ea2896d50e146ab23878ed04465a1060b75621e6d4d67cc4740", size = 58269, upload-time = "2026-12-17T19:23:55.344Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/7b/19/269252791607842d0597e59133c1c1e1256d564a297e54ab977a0eb920df/rfc9457-0.4.0-py3-none-any.whl", hash = "sha256:30b0df25b21e6891fc412f252a75672540975bbc20cbd75f579cbeed6d2b59a6", size = 8754, upload-time = "2026-01-07T17:03:59.586Z" },
+    { url = "https://files.pythonhosted.org/packages/ee/c5/f899fce6b92729023722ccebb712e9348a181c836ea6198f14a58ad92f07/rfc9457-0.5.0-py3-none-any.whl", hash = "sha256:72912dc1fdb91489f8219c46b17fbaa4b243fbeb3d6624ef0c6908d08944c1ef", size = 9548, upload-time = "2026-12-17T19:23:54.636Z" },
 ]
 
 [[package]]
@@ -775,14 +775,14 @@ wheels = [
 
 [[package]]
 name = "starlette-problem"
-version = "0.13.3"
+version = "0.14.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "rfc9457" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/f1/bc/ecc70c45e52bc6bd226a421cc988aeb1237d4185db92eb78da9a8a8bbfd2/starlette_problem-0.13.3.tar.gz", hash = "sha256:e651a77d9d7a1126e436328a1193865b6b6b9dff0f9680b7fa1d3f02f015e48a", size = 82921, upload-time = "2026-02-10T09:31:26.608Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/1b/3d/89932e14b882ccd4e4b9a527089f1091081bf14d87573521c63ae4597d83/starlette_problem-0.14.0.tar.gz", hash = "sha256:ffcdbf21193104c57b8ed6303c92b74497e8aab89b6d6bcd8917970b93d56bbd", size = 81992, upload-time = "2026-12-18T09:25:58.131Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/1a/66/c4f1ba16dd6dd3712c5f67f20b10d838dc30b8598fe92429709aae92b527/starlette_problem-0.13.3-py3-none-any.whl", hash = "sha256:8598278081348d176a8773284a55ab642e4d238aa5a3cb4aed0a3d27de177447", size = 11564, upload-time = "2026-02-10T09:31:25.089Z" },
+    { url = "https://files.pythonhosted.org/packages/c1/db/f21a82de2221d947bc76d40143e5cde1ac98cfb07aa1da3cf491f1cebc60/starlette_problem-0.14.0-py3-none-any.whl", hash = "sha256:d69d6ea7dcf0fe84579afe0cb1ea3583bc5a82ea46b0fe6f7675230d42e2a6c2", size = 11854, upload-time = "2026-12-18T09:25:57.209Z" },
 ]
 
 [[package]]

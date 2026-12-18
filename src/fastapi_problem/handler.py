@@ -1,13 +1,13 @@
 from __future__ import annotations
 
+import copy
 import json
 import typing as t
 from http.client import responses
-from warnings import warn
 
 import rfc9457
 from fastapi.exceptions import RequestValidationError
-from rfc9457.openapi import problem_component, problem_response
+from rfc9457.openapi import generic_error_responses, problem_component, problem_response
 from starlette.exceptions import HTTPException
 from starlette_problem.handler import (
     CorsPostHook,
@@ -43,23 +43,6 @@ def _generate_swagger_response(
     return problem_response(
         responses[exceptions[0].status],
         examples=examples,
-    )
-
-
-def generate_swagger_response(
-    *exceptions: type[Problem] | Problem,
-    documentation_uri_template: str = "",
-    strict: bool = False,
-) -> dict:
-    warn(
-        "Direct calls to generate_swagger_response are being deprecated, use `eh.generate_swagger_response(...)` instead.",
-        FutureWarning,
-        stacklevel=2,
-    )
-    return _generate_swagger_response(
-        *exceptions,
-        documentation_uri_template=documentation_uri_template,
-        strict=strict,
     )
 
 
@@ -109,6 +92,9 @@ def customise_openapi(
         res["components"]["schemas"]["HTTPValidationError"] = validation_error
         res["components"]["schemas"]["Problem"] = problem
 
+        generic_responses = (
+            generic_error_responses(uri=documentation_uri_template, strict=strict) if generic_defaults else {}
+        )
         for methods in res["paths"].values():
             for details in methods.values():
                 if (
@@ -119,26 +105,7 @@ def customise_openapi(
                         "content"
                     ].pop("application/json")
                 if generic_defaults:
-                    user_error = Problem(
-                        "User facing error message.",
-                        type_="client-error-type",
-                        status=400,
-                        detail="Additional error context.",
-                    )
-                    server_error = Problem(
-                        "User facing error message.",
-                        type_="server-error-type",
-                        status=500,
-                        detail="Additional error context.",
-                    )
-                    details["responses"]["4XX"] = problem_response(
-                        description="Client Error",
-                        examples=[user_error.marshal(uri=documentation_uri_template, strict=strict)],
-                    )
-                    details["responses"]["5XX"] = problem_response(
-                        description="Server Error",
-                        examples=[server_error.marshal(uri=documentation_uri_template, strict=strict)],
-                    )
+                    details["responses"].update(copy.deepcopy(generic_responses))
 
         return res
 
@@ -203,42 +170,12 @@ def new_exception_handler(  # noqa: PLR0913
     )
 
 
-def add_exception_handler(  # noqa: PLR0913
+def add_exception_handler(
     app: FastAPI,
-    eh: ExceptionHandler | None = None,
+    eh: ExceptionHandler,
     *,
-    logger: logging.Logger | None = None,
-    cors: CorsConfiguration | None = None,
-    unhandled_wrappers: dict[str, type[StatusProblem]] | None = None,
-    handlers: dict[type[Exception], Handler] | None = None,
-    pre_hooks: list[PreHook] | None = None,
-    post_hooks: list[PostHook] | None = None,
-    documentation_uri_template: str = "",
-    http_exception_handler: Handler = http_exception_handler_,
-    request_validation_handler: Handler = request_validation_handler_,
     generic_swagger_defaults: bool = True,
-    strict_rfc9457: bool = False,
 ) -> ExceptionHandler:
-    if eh is None:
-        warn(
-            "Generating exception handler while adding is being deprecated, use `new_exception_handler(...)`..",
-            FutureWarning,
-            stacklevel=2,
-        )
-
-        eh = new_exception_handler(
-            logger=logger,
-            cors=cors,
-            unhandled_wrappers=unhandled_wrappers,
-            handlers=handlers,
-            pre_hooks=pre_hooks,
-            post_hooks=post_hooks,
-            documentation_uri_template=documentation_uri_template,
-            http_exception_handler=http_exception_handler,
-            request_validation_handler=request_validation_handler,
-            strict_rfc9457=strict_rfc9457,
-        )
-
     app.add_exception_handler(Exception, eh)
     app.add_exception_handler(rfc9457.Problem, eh)
     app.add_exception_handler(HTTPException, eh)

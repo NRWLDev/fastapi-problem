@@ -63,8 +63,10 @@ fields that should always be returned, default fields are `["type", "title",
 For more fine-grained control, `exclude=[500, ...]` can be used to
 allow extras for specific status codes, or types. Alternatively if you have a lot of
 exclusions, `include=[400, ...]` can be used to determine which
-status_codes to strip extras for. Allowing expected fields to reach the user,
-while suppressing unexpected server errors etc.
+status codes and/or types to strip extras for. Allowing expected fields to reach the user,
+while suppressing unexpected server errors etc. Status codes can be given as
+integers or strings (`500` or `"500"`), so values read from configuration work
+as is.
 
 ```python
 from fastapi_problem.handler import StripExtrasPostHook, add_exception_handler, new_exception_handler
@@ -118,12 +120,12 @@ add_exception_handler(app, eh)
 
 To specify specific error responses per endpoint, when registering the route
 the swagger responses for each possible error can be generated using the
-`generate_swagger_response` helper method. Multiple exceptions can be provided
+exception handler's `generate_swagger_response` method. Multiple exceptions can be provided
 if the route can return different errors of the same status code.
 
-```
+```python
 from fastapi_problem.error import StatusProblem
-from fastapi_problem.handler import generate_swagger_response
+from fastapi_problem.handler import add_exception_handler, new_exception_handler
 
 class NotFoundError(StatusProblem):
     status = 404
@@ -135,7 +137,7 @@ add_exception_handler(app, eh)
 
 @app.post(
     "/path",
-    responses={400: eh.generate_swagger_response(NotFoundError)}},
+    responses={404: eh.generate_swagger_response(NotFoundError)},
 )
 ...
 ```
