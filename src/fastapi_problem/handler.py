@@ -121,6 +121,8 @@ def request_validation_handler_(
     exc: RequestValidationError,
 ) -> Problem:
     wrapper = eh.unhandled_wrappers.get("422")
+    # Not fastapi's jsonable_encoder: it encodes exceptions in `ctx` (a validator's ValueError) as `{}`, losing the
+    # message, while `default=str` keeps it.
     errors = json.loads(json.dumps(exc.errors(), default=str))
     kwargs = {"errors": errors}
     return (

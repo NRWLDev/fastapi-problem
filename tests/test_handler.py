@@ -3,6 +3,7 @@ import json
 from unittest import mock
 
 import httpx
+import pydantic
 import pytest
 from fastapi import Depends, FastAPI
 from fastapi.exceptions import RequestValidationError
@@ -1060,3 +1061,28 @@ def test_new_exception_handler_does_not_mutate_arguments(cors):
     assert handlers == {RuntimeError: custom_handler}
     assert pre_hooks == []
     assert post_hooks == [post_hook]
+
+
+async def test_request_validation_keeps_validator_error_message():
+    class Payload(pydantic.BaseModel):
+        x: int
+
+        @pydantic.field_validator("x")
+        @classmethod
+        def validate_x(cls, _x: int) -> int:
+            msg = "bad x"
+            raise ValueError(msg)
+
+    app = FastAPI()
+    handler.add_exception_handler(app, handler.new_exception_handler())
+
+    @app.post("/payload")
+    async def payload(_body: Payload) -> dict:
+        return {}
+
+    transport = httpx.ASGITransport(app=app, raise_app_exceptions=False, client=("1.2.3.4", 123))
+    client = httpx.AsyncClient(transport=transport, base_url="https://test")
+
+    r = await client.post("/payload", json={"x": 1})
+    assert r.status_code == http.HTTPStatus.UNPROCESSABLE_ENTITY
+    assert r.json()["errors"][0]["ctx"] == {"error": "bad x"}

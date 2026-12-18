@@ -1,4 +1,4 @@
-"""Implement RFC9547 compatible exceptions.
+"""Implement RFC9457 compatible exceptions.
 
 https://www.rfc-editor.org/rfc/rfc9457.html
 """
