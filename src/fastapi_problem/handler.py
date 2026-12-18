@@ -35,14 +35,20 @@ def _generate_swagger_response(
     documentation_uri_template: str = "",
     strict: bool = False,
 ) -> dict:
-    examples = []
-    for e in exceptions:
-        exc = e("Additional error context.") if not isinstance(e, Problem) else e
-        examples.append(exc.marshal(uri=documentation_uri_template, strict=strict))
-    exceptions = t.cast("tuple[Problem]", exceptions)
+    problems = [e if isinstance(e, Problem) else e("Additional error context.") for e in exceptions]
+    if not problems:
+        msg = "At least one problem is required."
+        raise ValueError(msg)
+
+    # A response is documented under a single status code, mixing statuses would mislabel the examples.
+    statuses = {problem.status for problem in problems}
+    if len(statuses) > 1:
+        msg = f"Problems in one response must share a status code, got {sorted(statuses)}."
+        raise ValueError(msg)
+
     return problem_response(
-        responses[exceptions[0].status],
-        examples=examples,
+        responses.get(statuses.pop(), "Unknown Error"),
+        examples=[problem.marshal(uri=documentation_uri_template, strict=strict) for problem in problems],
     )
 
 
@@ -78,7 +84,7 @@ def customise_openapi(
             res["components"]["schemas"] = {}
 
         validation_error = problem_component(
-            "RequestValidationError",
+            "HTTPValidationError",
             required=["errors"],
             errors={
                 "type": "array",
@@ -97,13 +103,10 @@ def customise_openapi(
         )
         for methods in res["paths"].values():
             for details in methods.values():
-                if (
-                    "422" in details["responses"]
-                    and "application/problem+json" not in details["responses"]["422"]["content"]
-                ):
-                    details["responses"]["422"]["content"]["application/problem+json"] = details["responses"]["422"][
-                        "content"
-                    ].pop("application/json")
+                # A 422 may be documented without content, or with media types other than JSON.
+                content = details["responses"].get("422", {}).get("content", {})
+                if "application/json" in content and "application/problem+json" not in content:
+                    content["application/problem+json"] = content.pop("application/json")
                 if generic_defaults:
                     details["responses"].update(copy.deepcopy(generic_responses))
 
@@ -145,15 +148,14 @@ def new_exception_handler(  # noqa: PLR0913
     request_validation_handler: Handler = request_validation_handler_,
     strict_rfc9457: bool = False,
 ) -> ExceptionHandler:
-    handlers = handlers or {}
-    handlers.update(
-        {
-            HTTPException: http_exception_handler,
-            RequestValidationError: request_validation_handler,
-        },
-    )
-    pre_hooks = pre_hooks or []
-    post_hooks = post_hooks or []
+    # Build new collections, the caller's dict and list may be shared with other handlers.
+    handlers = {
+        **(handlers or {}),
+        HTTPException: http_exception_handler,
+        RequestValidationError: request_validation_handler,
+    }
+    pre_hooks = [*(pre_hooks or [])]
+    post_hooks = [*(post_hooks or [])]
 
     if cors:
         # Ensure it runs first before any custom modifications
