@@ -552,6 +552,27 @@ def test_generate_swagger_response_multiple_problems():
     }
 
 
+def test_generate_swagger_response_mixed_statuses():
+    eh = handler.new_exception_handler()
+    with pytest.raises(ValueError, match=r"must share a status code, got \[400, 500\]"):
+        eh.generate_swagger_response(error.BadRequestProblem, error.ServerProblem)
+
+
+def test_generate_swagger_response_no_problems():
+    eh = handler.new_exception_handler()
+    with pytest.raises(ValueError, match="At least one problem is required"):
+        eh.generate_swagger_response()
+
+
+def test_generate_swagger_response_unknown_status():
+    class ClientClosedError(error.StatusProblem):
+        status = 499
+        title = "Client closed request."
+
+    eh = handler.new_exception_handler()
+    assert eh.generate_swagger_response(ClientClosedError)["description"] == "Unknown Error"
+
+
 def test_generate_swagger_response_status_problem_with_uri_template():
     eh = handler.new_exception_handler(
         documentation_uri_template="https://docs/errors/{type}",
@@ -636,7 +657,7 @@ async def test_customise_openapi():
             "status",
             "errors",
         ],
-        "title": "RequestValidationError",
+        "title": "HTTPValidationError",
     }
     assert "Problem" in res["components"]["schemas"]
     assert "ValidationError" in res["components"]["schemas"]
@@ -748,7 +769,7 @@ async def test_customise_openapi_handles_no_components_no_422():
             "status",
             "errors",
         ],
-        "title": "RequestValidationError",
+        "title": "HTTPValidationError",
     }
     assert "Problem" in res["components"]["schemas"]
 
@@ -840,7 +861,7 @@ async def test_customise_openapi_handles_security_components_no_422():
             "status",
             "errors",
         ],
-        "title": "RequestValidationError",
+        "title": "HTTPValidationError",
     }
     assert "Problem" in res["components"]["schemas"]
     assert "securitySchemes" in res["components"]
@@ -931,7 +952,7 @@ async def test_customise_openapi_generic_opt_out():
             "status",
             "errors",
         ],
-        "title": "RequestValidationError",
+        "title": "HTTPValidationError",
     }
     assert "Problem" in res["components"]["schemas"]
     assert "ValidationError" in res["components"]["schemas"]
@@ -984,3 +1005,58 @@ async def test_custom_http_exception_handler_in_app():
         "title": "a problem",
         "status": 500,
     }
+
+
+async def test_customise_openapi_handles_422_without_content():
+    app = FastAPI()
+
+    @app.get("/status", responses={422: {"description": "custom"}})
+    async def status(_a: str) -> dict:
+        return {}
+
+    app.openapi = handler.customise_openapi(app.openapi)
+
+    res = app.openapi()
+    response = res["paths"]["/status"]["get"]["responses"]["422"]
+    assert response["description"] == "custom"
+
+
+async def test_customise_openapi_handles_422_with_other_media_type():
+    app = FastAPI()
+
+    @app.get(
+        "/status",
+        responses={422: {"description": "custom", "content": {"text/plain": {"schema": {"type": "string"}}}}},
+    )
+    async def status() -> dict:
+        return {}
+
+    app.openapi = handler.customise_openapi(app.openapi)
+
+    res = app.openapi()
+    content = res["paths"]["/status"]["get"]["responses"]["422"]["content"]
+    assert content == {"text/plain": {"schema": {"type": "string"}}}
+
+
+def test_new_exception_handler_does_not_mutate_arguments(cors):
+    def custom_handler(_eh, _request, _exc) -> error.Problem:
+        return error.Problem("a problem")
+
+    def post_hook(content, _request, response):
+        return content, response
+
+    handlers = {RuntimeError: custom_handler}
+    pre_hooks = []
+    post_hooks = [post_hook]
+
+    for _ in range(2):
+        handler.new_exception_handler(
+            cors=cors,
+            handlers=handlers,
+            pre_hooks=pre_hooks,
+            post_hooks=post_hooks,
+        )
+
+    assert handlers == {RuntimeError: custom_handler}
+    assert pre_hooks == []
+    assert post_hooks == [post_hook]
