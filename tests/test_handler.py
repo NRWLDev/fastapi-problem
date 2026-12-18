@@ -59,7 +59,7 @@ class TestExceptionHandler:
             "type": "custom-unhandled-exception",
             "status": 500,
         }
-        assert logger.exception.call_args == mock.call(
+        assert logger.error.call_args == mock.call(
             "Unhandled exception occurred.",
             exc_info=(type(exc), exc, None),
         )
@@ -121,7 +121,7 @@ class TestExceptionHandler:
             "type": "unhandled-exception",
             "status": 500,
         }
-        assert logger.exception.call_args == mock.call(
+        assert logger.error.call_args == mock.call(
             "Unhandled exception occurred.",
             exc_info=(type(exc), exc, None),
         )
@@ -203,7 +203,7 @@ class TestExceptionHandler:
             "type": "unhandled-exception",
             "status": 500,
         }
-        assert logger.exception.call_args == mock.call(
+        assert logger.error.call_args == mock.call(
             "Unhandled exception occurred.",
             exc_info=(type(exc), exc, None),
         )
@@ -264,8 +264,10 @@ class TestExceptionHandler:
         exc = SomethingWrongError("something bad")
 
         eh = handler.add_exception_handler(
-            app=app,
-            cors=cors,
+            app,
+            handler.new_exception_handler(
+                cors=cors,
+            ),
         )
         response = eh(request, exc)
 
@@ -277,8 +279,10 @@ class TestExceptionHandler:
         exc = SomethingWrongError("something bad")
 
         eh = handler.add_exception_handler(
-            app=app,
-            cors=cors,
+            app,
+            handler.new_exception_handler(
+                cors=cors,
+            ),
         )
         response = eh(request, exc)
 
@@ -291,8 +295,10 @@ class TestExceptionHandler:
         exc = SomethingWrongError("something bad")
 
         eh = handler.add_exception_handler(
-            app=app,
-            cors=cors,
+            app,
+            handler.new_exception_handler(
+                cors=cors,
+            ),
         )
         response = eh(request, exc)
 
@@ -307,8 +313,10 @@ class TestExceptionHandler:
         cors.allow_origins = ["localhost"]
 
         eh = handler.add_exception_handler(
-            app=app,
-            cors=cors,
+            app,
+            handler.new_exception_handler(
+                cors=cors,
+            ),
         )
         response = eh(request, exc)
 
@@ -324,8 +332,10 @@ class TestExceptionHandler:
         cors.allow_origins = ["localhost"]
 
         eh = handler.add_exception_handler(
-            app=app,
-            cors=cors,
+            app,
+            handler.new_exception_handler(
+                cors=cors,
+            ),
         )
         response = eh(request, exc)
 
@@ -336,9 +346,7 @@ class TestExceptionHandler:
         request = mock.Mock()
         exc = RequestValidationError([])
 
-        eh = handler.add_exception_handler(
-            app=app,
-        )
+        eh = handler.add_exception_handler(app, handler.new_exception_handler())
         response = eh(request, exc)
 
         assert response.status_code == http.HTTPStatus.UNPROCESSABLE_ENTITY
@@ -355,10 +363,12 @@ class TestExceptionHandler:
         exc = RequestValidationError([])
 
         eh = handler.add_exception_handler(
-            app=app,
-            unhandled_wrappers={
-                "422": CustomValidationError,
-            },
+            app,
+            handler.new_exception_handler(
+                unhandled_wrappers={
+                    "422": CustomValidationError,
+                },
+            ),
         )
         response = eh(request, exc)
 
@@ -381,9 +391,11 @@ class TestExceptionHandler:
             logger.debug(str(type(exc)))
 
         eh = handler.add_exception_handler(
-            app=app,
-            logger=logger,
-            pre_hooks=[hook],
+            app,
+            handler.new_exception_handler(
+                logger=logger,
+                pre_hooks=[hook],
+            ),
         )
         eh(request, exc)
 
@@ -427,10 +439,12 @@ async def test_exception_handler_in_app_post_register():
 
     handler.add_exception_handler(
         app,
-        unhandled_wrappers={
-            "422": CustomValidationError,
-            "default": CustomUnhandledException,
-        },
+        handler.new_exception_handler(
+            unhandled_wrappers={
+                "422": CustomValidationError,
+                "default": CustomUnhandledException,
+            },
+        ),
     )
 
     transport = httpx.ASGITransport(app=app, raise_app_exceptions=False, client=("1.2.3.4", 123))
@@ -442,25 +456,6 @@ async def test_exception_handler_in_app_post_register():
         "title": "Not Found",
         "detail": "Not Found",
         "status": 404,
-    }
-
-
-def test_generate_swagger_response_status_problem_deprecated():
-    assert handler.generate_swagger_response(error.BadRequestProblem) == {
-        "content": {
-            "application/problem+json": {
-                "schema": {
-                    "$ref": "#/components/schemas/Problem",
-                },
-                "example": {
-                    "title": "Base http exception.",
-                    "detail": "Additional error context.",
-                    "type": "bad-request-problem",
-                    "status": 400,
-                },
-            },
-        },
-        "description": "Bad Request",
     }
 
 
@@ -974,8 +969,10 @@ async def test_custom_http_exception_handler_in_app():
     app = FastAPI()
 
     handler.add_exception_handler(
-        app=app,
-        http_exception_handler=custom_handler,
+        app,
+        handler.new_exception_handler(
+            http_exception_handler=custom_handler,
+        ),
     )
 
     transport = httpx.ASGITransport(app=app, raise_app_exceptions=False, client=("1.2.3.4", 123))

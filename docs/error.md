@@ -20,8 +20,9 @@ And will return a JSON response with `exc.status` as the status code and respons
 
 Derived types are generated using the class name after dropping `...Error` from
 the end, and converting to `kebab-case`. i.e. `PascalCaseError` will derive the
-type `pascal-case`. If the class name doesn't suit your purposes, an optional
-`type` attribute can be set with the desired value of there response `type`
+type `pascal-case`. Acronyms are kept together, so `HTTPTimeoutError` derives
+`http-timeout`. If the class name doesn't suit your purposes, an optional
+`type_` attribute can be set with the desired value of the response `type`
 field.
 
 Some convenience Problems are provided with predefined `status` attributes.
