@@ -48,7 +48,7 @@ dev = [
     "pytest-random-order >= 1.2.0",
 
     # style
-    "ruff >= 0.17.7",
+    "ruff >= 0.17.8",
     "prek >= 0.4.10",
     "ty >= 1.0.0",
 
@@ -59,6 +59,7 @@ dev = [
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
 testpaths = ["tests"]
 addopts = "--random-order"
 markers = [
