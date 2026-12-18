@@ -68,12 +68,21 @@ def customise_openapi(
     strict: bool = False,
     generic_defaults: bool = True,
 ) -> t.Callable[..., dict[str, t.Any]]:
-    """Customize OpenAPI schema."""
+    """Customize OpenAPI schema.
+
+    FastAPI caches the generated schema and returns the same dict on later calls, so it is only customised the
+    first time it is seen. A new schema (for example after `app.openapi_schema` is reset) is customised again.
+    """
+    customised: dict[str, t.Any] | None = None
 
     def wrapper() -> dict[str, t.Any]:
         """Wrapper."""
+        nonlocal customised
         res = func()
+        if res is customised:
+            return res
 
+        customised = res
         if not res["paths"]:
             # If there are no paths, we don't need to add any responses
             return res
