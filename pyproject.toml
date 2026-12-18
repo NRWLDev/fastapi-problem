@@ -1,6 +1,6 @@
 [project]
 name = "fastapi-problem"
-version = "0.12.2"
+version = "0.13.0"
 description = "FastAPI support for RFC9457 problems."
 authors = [
     {name = "Daniel Edgecombe", email = "daniel@nrwl.co"},
@@ -118,7 +118,7 @@ requires = ["hatchling"]
 build-backend = "hatchling.build"
 
 [tool.bumpversion]
-current_version = "0.12.2"
+current_version = "0.13.0"
 allow_dirty = true
 allow_missing = true
 commit_extra = ["CHANGELOG.md"]

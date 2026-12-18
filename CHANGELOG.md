@@ -1,5 +1,42 @@
 # Changelog
 
+## v0.13.0 - 2026-12-18
+
+### Bug fixes
+
+- **Breaking** Fix 422 rewrite crash, argument mutation, mixed status swagger responses and validation component title [#63](https://github.com/NRWLDev/fastapi-problem/issues/63) [[f7f13ec](https://github.com/NRWLDev/fastapi-problem/commit/f7f13ec3468dbd072f898df2f10c31339faffd7d)]
+
+### Documentation
+
+- Restore missing v0.12.1 changelog entry [#48](https://github.com/NRWLDev/fastapi-problem/issues/48) [[bc75bee](https://github.com/NRWLDev/fastapi-problem/commit/bc75bee87a038af09eaef914cad8d980706eae90)]
+
+### Features and Improvements
+
+- **Breaking** Support starlette-problem 0.14 and rfc9457 0.5, and remove deprecated APIs [#62](https://github.com/NRWLDev/fastapi-problem/issues/62) [[10ae8d1](https://github.com/NRWLDev/fastapi-problem/commit/10ae8d15fb38bbccde6f37cb52c92775b2924065)]
+- **Breaking** Make optional parameters keyword-only [[ff1ad51](https://github.com/NRWLDev/fastapi-problem/commit/ff1ad51c76c189e3e0c867f51a6caede1f8c9415)]
+- **Breaking** Drop support for Python 3.10 [[5e4bcac](https://github.com/NRWLDev/fastapi-problem/commit/5e4bcaca22426725f7025bbb4e296fb4c4b5a4cb)]
+
+### Miscellaneous
+
+- Refresh uv.lock dependencies [#66](https://github.com/NRWLDev/fastapi-problem/issues/66) [[864f2c3](https://github.com/NRWLDev/fastapi-problem/commit/864f2c37199f2229ea9a73eeeab80c875813f9b8)]
+- Bump the package version in uv.lock on release [[3bea6db](https://github.com/NRWLDev/fastapi-problem/commit/3bea6db1ee05d458e33fcff16777a65065c3ea0f)]
+- Drop redundant ruff ignores [[5338bc2](https://github.com/NRWLDev/fastapi-problem/commit/5338bc27da0f9263f9ee61c684644182d133c8ef)]
+- Align ruff versions and drop preview formatting [[a8e3811](https://github.com/NRWLDev/fastapi-problem/commit/a8e3811f0d37511c09d9c425fe19fc873ba9a32d)]
+- Align git-cliff configuration with the other repositories [[b1c2c5c](https://github.com/NRWLDev/fastapi-problem/commit/b1c2c5c25ae39be0b608f3be4e5edec093f44592)]
+- Move dev dependencies to a dependency group [[4900053](https://github.com/NRWLDev/fastapi-problem/commit/490005384ef81414f93e348caa85aaa64f5c1d73)]
+- Migrate from pre-commit to prek [[0bb8625](https://github.com/NRWLDev/fastapi-problem/commit/0bb8625bdeae7e576e5e66b0d183213379c45c4c)]
+- Upgrade ty to 1.x and use the astral ty pre-commit hook [[e349525](https://github.com/NRWLDev/fastapi-problem/commit/e3495255ce77cf4a37153c7d7be3a05a937edca0)]
+- Drop macOS from most test matrices and cancel superseded runs [[3c5b719](https://github.com/NRWLDev/fastapi-problem/commit/3c5b71984bdae9e659c61e5e223df4e63e4db62b)]
+- Set up Python 3.10 instead of 3.9 in workflows [[c634a2f](https://github.com/NRWLDev/fastapi-problem/commit/c634a2fc2887be58a5e7277d84239c299dce5a58)]
+
+### Refactor
+
+- Fix the error module docstring and document the validation error JSON round trip [#65](https://github.com/NRWLDev/fastapi-problem/issues/65) [[a135bd5](https://github.com/NRWLDev/fastapi-problem/commit/a135bd5d57965a9781ea0521a44bf2e10ba6813c)]
+
+### Perf
+
+- Customise the cached OpenAPI schema once [#64](https://github.com/NRWLDev/fastapi-problem/issues/64) [[97478a3](https://github.com/NRWLDev/fastapi-problem/commit/97478a30114688e504ea718f21fa7d4431984651)]
+
 ## v0.12.2 - 2026-03-07
 
 ### Miscellaneous
