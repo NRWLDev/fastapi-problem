@@ -1060,3 +1060,37 @@ def test_new_exception_handler_does_not_mutate_arguments(cors):
     assert handlers == {RuntimeError: custom_handler}
     assert pre_hooks == []
     assert post_hooks == [post_hook]
+
+
+async def test_customise_openapi_customises_cached_schema_once():
+    app = FastAPI()
+
+    @app.get("/status")
+    async def status() -> dict:
+        return {}
+
+    app.openapi = handler.customise_openapi(app.openapi)
+
+    with mock.patch.object(handler, "generic_error_responses", wraps=handler.generic_error_responses) as generic:
+        first = app.openapi()
+        second = app.openapi()
+
+    assert second is first
+    assert generic.call_count == 1
+
+
+async def test_customise_openapi_customises_regenerated_schema():
+    app = FastAPI()
+
+    @app.get("/status")
+    async def status() -> dict:
+        return {}
+
+    app.openapi = handler.customise_openapi(app.openapi)
+
+    app.openapi()
+    app.openapi_schema = None
+    res = app.openapi()
+
+    assert "Problem" in res["components"]["schemas"]
+    assert "4XX" in res["paths"]["/status"]["get"]["responses"]
